@@ -1,0 +1,60 @@
+{
+  "content_id": "salilla_valjempaa_v1",
+  "version": 2,
+  "status": "published",
+  "article_metrics": false,
+  "language": "fi",
+  "market": "FI",
+  "slug": "milloin-salilla-on-valjempaa",
+  "title": "Milloin salilla on väljempää? Kolme tarkistusta ennen lähtöä",
+  "meta_title": "Milloin salilla on väljempää? 3 tarkistusta | GymTracker",
+  "description": "Tarkista oman salisi aukiolo ja mahdollinen ruuhkakuvaaja. Jos kuvaajaa ei ole, vertaa kahta sinulle sopivaa aikaa omien käyntihavaintojen avulla.",
+  "category": "Kuntosaliharjoittelu",
+  "published": "2026-11-29",
+  "updated": "2026-11-29",
+  "image": {
+    "path": "/blog/media/salilla-valjempaa-kayntiajan-suunnittelu.webp",
+    "alt": "Kuntosalilaukun vieressä on viikkokalenteri, johon on merkitty kaksi mahdollista käyntiaikaa."
+  },
+  "sections": [
+    {
+      "heading": "1. Tarkista oman salisi aukiolo ja sisäänpääsy",
+      "paragraphs": [
+        "Katso juuri oman toimipisteesi aukiolo sille päivälle, jona haluat treenata. Tarkista pyhäpäivien poikkeukset ja se, mihin asti salille pääsee sisään. Salin sulkemisaika ja viimeinen sisäänpääsy voivat olla eri aikoja. Esimerkiksi Helsingin Itäkeskuksen uimahallin kuntosalin tiedoissa nämä ilmoitetaan erikseen. Jos tieto jää epäselväksi, kysy salilta ennen lähtöä. [1]"
+      ]
+    },
+    {
+      "heading": "2. Katso ruuhkakuvaajaa, jos sellainen löytyy",
+      "paragraphs": [
+        "Hae oma toimipisteesi Google Mapsista ja etsi kohta Suositut ajat. Pylväät kuvaavat sitä, kuinka vilkas ajankohta on tavallisesti verrattuna saman toimipisteen vilkkaimpiin aikoihin. Jos näet myös tämänhetkisen kävijätilanteen, se kertoo katseluhetkestä. Käytä kuvaajaa kahden itsellesi sopivan ajan vertailuun. Se ei kerro, kuinka monta laitetta on vapaana, kun saavut. [2]",
+        "Jos kuvaaja puuttuu, ruuhkatilanne jää avoimeksi. Google näyttää arvion vain, jos käyntitietoa on riittävästi. Valitse salin aukioloista kaksi arkeesi sopivaa aikaa. Jos vastaanotto on tavoitettavissa, voit kysyä, kumpi ajankohdista on henkilökunnan kokemuksen mukaan yleensä rauhallisempi. Voit myös kokeilla ensin aikaa, jolle ehdit helpommin. [2]"
+      ]
+    },
+    {
+      "heading": "3. Vertaa kahta käyntiä sillä, mikä sinulle merkitsee",
+      "paragraphs": [
+        "Päätä etukäteen, mitä väljempi sali tarkoittaa sinulle. Haluatko päästä aloittamaan heti, löytää tilaa käyttämältäsi treenialueelta vai välttää odottamista tietyllä laitteella? Kirjaa käynnin jälkeen viikonpäivä, saapumisaika ja yksi havainto juuri siitä asiasta.",
+        "Kuvitellaan, että sinulle sopivat tiistai klo 18 ja torstai klo 19. Tiistaina jouduit odottamaan laitetta, jolla olisit halunnut aloittaa. Kokeile seuraavalla kerralla torstain vara-aikaa. Jos sait silloin aloitettua sujuvammin, kokeile samaa aikaa vielä toisella tavallisella viikolla ennen kuin vaihdat tavallista käyntipäivääsi. Yksi käynti kertoo siitä kerrasta. Jos käynti osui esimerkiksi pyhäviikolle, merkitse se muistiin vertailua varten.",
+        "Valitse seuraavaa treeniä varten yksi ensisijainen aika ja yksi vara-aika. Käytä muistiinpanoja sen arvioimiseen, kumpi sopii omaan arkeesi ja treeniisi paremmin."
+      ],
+      "example": "Viikonpäivä ja saapumisaika ____ | Mihin jouduin jonottamaan, jos mihinkään? ____ | Oliko päivä poikkeava? ____"
+    }
+  ],
+  "links": [
+    {
+      "label": "Treenivihko, Excel vai treenisovellus? Kokeile kahden treenin testiä",
+      "url": "/blog/treenivihko-excel-vai-treenisovellus/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "[1] Helsingin Palvelukartta – Itäkeskuksen uimahalli / Kuntosali 2",
+      "url": "https://palvelukartta.hel.fi/fi/unit/75404"
+    },
+    {
+      "label": "[2] Google – Suositut ajat, odotusajat ja käynnin kesto",
+      "url": "https://support.google.com/business/answer/6263531"
+    }
+  ],
+  "cta": "Tutustu GymTrackeriin Google Playssa"
+}
