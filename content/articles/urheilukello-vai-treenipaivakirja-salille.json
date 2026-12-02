@@ -1,0 +1,58 @@
+{
+  "content_id": "content_dbfd747420590b7368c5b28f",
+  "version": 3,
+  "language": "fi",
+  "market": "FI",
+  "slug": "urheilukello-vai-treenipaivakirja-salille",
+  "title": "Urheilukello vai treenipäiväkirja – kumpi sopii paremmin kuntosalille?",
+  "description": "Mitä urheilukello ja treenipäiväkirja kertovat salitreenistä? Katso esimerkki siitä, miten niiden tiedot täydentävät toisiaan.",
+  "sections": [
+    {
+      "heading": "Johdanto",
+      "paragraphs": [
+        "Urheilukellon treenimerkinnästä voit katsoa, kauanko tallennus kesti ja millaista sykettä kello kirjasi. Treenipäiväkirjasta taas näet, mitä liikkeitä teit, millä painoilla ja montako sarjaa ja toistoa kirjasit. Jos haluat seuraavalla salikäynnillä tarkistaa edellisen kerran painot, päiväkirja vastaa suoraan siihen kysymykseen. Jos haluat nähdä myös treenin keston ja syketiedot, kello voi täydentää merkintää."
+      ]
+    },
+    {
+      "heading": "Sama salitreeni kahdessa merkinnässä",
+      "paragraphs": [
+        "Kuvitteellisen salitreenin kellomerkintään on kirjattu tallennuksen kestoksi 46 minuuttia ja keskisykkeeksi 112 lyöntiä minuutissa.",
+        "Saman kuvitteellisen salitreenin päiväkirjaan on kirjattu jalkaprässiin 80 kg ja kolme kahdeksan toiston sarjaa sekä ylätaljaan 35 kg ja kolme kymmenen toiston sarjaa.",
+        "Kellomerkintä tiivistää koko tallennuksen, mutta sen keskisykkeestä ei voi päätellä, mitä painoa ylätaljassa käytettiin. Päiväkirjasta paino löytyy suoraan, mutta esimerkin päiväkirjamerkintä ei kerro treenin kokonaiskestoa tai sykettä."
+      ]
+    },
+    {
+      "heading": "Valitse sen mukaan, mitä haluat löytää historiasta",
+      "paragraphs": [
+        "Kellon historiasta voit tarkastella aiempien treenikertojen kestoja ja tallennettuja syketietoja, jos ne näkyvät käyttämässäsi näkymässä. Päiväkirjassa voit palata tiettyyn liikkeeseen ja katsoa, mitä painoja, sarjoja ja toistoja olet eri kerroilla kirjannut. Jos haluat nähdä molemmat samasta treenistä, voit yhdistää merkinnät päivämäärän avulla. Jos yksi merkintä vastaa kysymyksiisi, toista ei tarvitse pitää vain varmuuden vuoksi.",
+        "Raja kellon ja päiväkirjan välillä ei ole ehdoton. Kellojen ja sovellusten kirjausmahdollisuudet vaihtelevat: olennaista on, mitä tietoja omassa näkymässäsi voi tallentaa ja mitä löydät myöhemmin historiasta. Jos kaikki tarvitsemasi tiedot löytyvät samasta paikasta, erillisiä välineitä ei tarvita."
+      ]
+    },
+    {
+      "heading": "Urheilukellot ja treenisovellukset kiinnostavat",
+      "paragraphs": [
+        "Liikunnan digitaalinen seuranta on vahvasti esillä myös vuoden 2027 kansainvälisissä trendeissä. ACSM:n yli 1 400 liikunta-alan ammattilaiselle tehdyssä kyselyssä puettava teknologia sijoittui ensimmäiseksi ja mobiilit harjoittelusovellukset toiseksi [reviewed_reference].",
+        "Kysely kertoo alan trendeistä, ei yksittäisten laitteiden tarkkuudesta, tehokkuudesta tai suosiosta Suomessa.",
+        "Kuntosalilla tärkeintä on löytää itselle sopiva tapa kirjata harjoittelua. Urheilukello ja treenipäiväkirja eivät välttämättä ole vaihtoehtoja toisilleen – parhaimmillaan ne täydentävät toisiaan."
+      ]
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "label": "reviewed_reference",
+      "url": "https://acsm.org/2027-fitness-trends/"
+    }
+  ],
+  "cta": "Tutustu GymTrackeriin Google Playssa",
+  "status": "published",
+  "article_metrics": false,
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "image": {
+    "path": "/blog/media/urheilukello-vai-treenipaivakirja-salille-2dfec32eca9b79d3.webp",
+    "alt": "Mietteliäs kuntoilija, jonka toisella puolella on urheilukello ja toisella treenipäiväkirja."
+  },
+  "meta_title": "Urheilukello vai treenipäiväkirja – kumpi sopii paremmin kuntosalille?",
+  "category": "Arki"
+}
