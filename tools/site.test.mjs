@@ -167,11 +167,11 @@ test('first published article appears once, preserves CTA and excludes drafts or
   const production = join(folder, 'production');
   await build({ out: production, articleMetrics: true });
   const html = await checkHtml(production, file, route);
-  assert.ok(html.includes('<title>Treenivihko, Excel vai sovellus? | GymTracker</title>'));
+  assert.ok(html.includes('<title>Treenipäiväkirja aloittelijalle – vihko, Excel vai sovellus?</title>'));
   assert.ok(html.includes('href="https://gymtracker.fi' + route + '"'));
-  assert.ok(html.includes('<caption>Kolme tapaa kirjata treeni</caption>'));
+  assert.ok(html.includes('<caption>Kolme tapaa kirjata sama treeni</caption>'));
   assert.ok(html.includes('<th scope="row">Paperivihko</th>'));
-  assert.ok(html.includes('<pre class="example"><code>Päivä ____ | Liike ____'));
+  assert.ok(html.includes('<pre class="example"><code>Väline ____ | Sain merkinnän tehtyä ____'));
   assert.ok(html.indexOf('href="' + play + '"') < html.indexOf('https://www.sisulift.app/'));
   assert.ok(html.includes('treenikirjaus-vertailu.svg'));
   assert.ok(html.includes('data-article-metrics="' + route + '" hidden'));

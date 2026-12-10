@@ -1,40 +1,45 @@
 {
   "content_id": "treenipaivakirja-kahden-treenin-testi",
-  "version": 2,
+  "version": 3,
   "status": "published",
   "article_metrics": true,
   "language": "fi",
   "market": "FI",
   "slug": "treenivihko-excel-vai-treenisovellus",
-  "title": "Treenivihko, Excel vai treenisovellus? Kokeile kahden treenin testiä.",
-  "meta_title": "Treenivihko, Excel vai sovellus? | GymTracker",
-  "description": "Vertaa treenivihkoa, Exceliä ja treenisovellusta kahdella salikäynnillä. Kokeile, millä kirjaat, löydät ja korjaat merkinnän helpoimmin.",
+  "title": "Treenipäiväkirja paperilla, Excelissä vai sovelluksessa – mikä sopii aloittelijalle?",
+  "meta_title": "Treenipäiväkirja aloittelijalle – vihko, Excel vai sovellus?",
+  "description": "Kokeile paperivihkoa, Exceliä tai treenisovellusta kahdella salikäynnillä. Kopioi vertailupohja ja testaa, miten kirjaat, löydät ja korjaat merkinnän.",
   "category": "Treenipäiväkirja",
   "published": "2026-11-27",
-  "updated": "2026-11-27",
+  "updated": "2026-12-10",
   "image": {
     "path": "/blog/media/treenikirjaus-vertailu.svg",
     "alt": "Kuvitus, jossa ruutuvihko, taulukko ja puhelin esittävät kolmea tapaa kirjata sama treeni."
   },
   "sections": [
     {
-      "heading": "Mitä treenipäiväkirjalta oikeasti tarvitset?",
+      "heading": "Valitse väline, johon palaat seuraavalla käynnillä",
       "paragraphs": [
-        "Salilla treenipäiväkirjan ensimmäinen tehtävä on yksinkertainen. Saat merkinnän talteen siinä vaiheessa, kun vielä muistat, mitä teit. Seuraavalla kerralla päiväkirjalla on toinen tehtävä. Sieltä pitää löytyä juuri se merkintä, jota olet etsimässä. Jos kirjoitit jotain väärin, sinun pitäisi myös pystyä korjaamaan se niin, että myöhemmin tiedät mitä tapahtui.",
-        "Treenivihko, Excel ja treenisovellus voivat kaikki täyttää nuo kolme tarvetta. Erot tuntuvat arjessa. Jos puhelin on aina kaapissa, sovelluksen avaaminen kesken treenin on ylimääräinen vaihe. Jos vihko jää usein kotiin, sen helppo käyttö ei auta salilla. Siksi välinettä kannattaa testata omissa oloissa samalla merkintätavalla."
+        "Jos saat treenin kirjattua tutulla välineellä ja löydät merkinnän seuraavalla kerralla, voit hyvin jatkaa sillä. Jos valinta on auki, kokeile kahta vaihtoehtoa samalla merkinnällä. Näin huomaat, kumpi toimii omassa treeniarjessasi."
       ]
     },
     {
-      "heading": "Miten välineet eroavat salilla?",
+      "heading": "Sama merkintä kolmella tavalla",
       "paragraphs": [
-        "Paperivihkossa pääset heti kirjoittamaan. Voit jakaa sivun haluamallasi tavalla tai lisätä huomion samaan kohtaan kuin sarjamerkinnän. Aiemman käynnin löytäminen helpottuu, kun kirjoitat päivämäärän sivun yläreunaan ja käytät liikkeistä samoja nimiä. Virheen voi korjata vetämällä väärän tiedon yli yhdellä viivalla ja kirjoittamalla oikean viereen. Kokeile, toimiiko tämä myös silloin, kun olet jo täyttänyt sivun.",
-        "Excelissä tai muussa taulukkolaskennassa voit tehdä kullekin tiedolle oman sarakkeen ja etsiä rivejä esimerkiksi päivämäärän tai liikkeen nimen perusteella. Samojen sarakkeiden käytöstä on hyötyä vasta, kun taulukko on helppo avata siellä, missä kirjaat. Puhelimessa leveä taulukko voi vaatia sivuttaisselausta. Aloita kapealla näkymällä ja kokeile rivin korjaamista sillä laitteella, jota oikeasti käyttäisit.",
-        "Treenisovelluksessa merkintäkentät ovat yleensä valmiina, joten välineen sopivuus riippuu siitä, miten sen näkymät toimivat omassa treenissäsi. Selvitä kokeilemalla, kuinka nopeasti pääset uuteen merkintään ja mistä löydät edellisen käynnin. Aiemman merkinnän muokkaus, tietojen säilytys ja siirtäminen vaihtelevat sovelluksittain. Tarkista tarvitsemasi toiminto ennen kuin siirrät vanhat merkinnät uuteen paikkaan."
+        "Alla on kuvitteellinen ote jo tehdystä treenistä. Päivä, liike ja toteutuneet tiedot pysyvät samoina välineestä riippumatta.",
+        "Vihossa voit kirjoittaa tiedot päiväotsikon alle. Excelissä samat tiedot mahtuvat omiin sarakkeisiinsa. Treenisovelluksessa käytä tarjolla olevia kenttiä tai muistiinpanoja. Tarkista valitsemastasi sovelluksesta, mistä vanha merkintä löytyy ja voiko sitä muokata."
+      ],
+      "example": "Kuvitteellinen merkintä 12.3.2026 | Ylätalja | 2 sarjaa | 8 ja 8 toistoa | 25 kg"
+    },
+    {
+      "heading": "Vertaa kirjaamista, löytämistä ja korjaamista",
+      "paragraphs": [
+        "Kokeile samoja työvaiheita kaikissa välineissä, joita harkitset. Testaa erityisesti sitä vaihetta, joka yleensä jää tekemättä tai vie eniten aikaa."
       ],
       "table": {
-        "caption": "Kolme tapaa kirjata treeni",
+        "caption": "Kolme tapaa kirjata sama treeni",
         "columns": [
-          "Kirjaustapa",
+          "Väline",
           "Kirjaa",
           "Löydä",
           "Korjaa"
@@ -42,75 +47,53 @@
         "rows": [
           [
             "Paperivihko",
-            "Vapaa merkintä",
-            "Selaa päivämäärää",
+            "Kirjoita päivä ja tiedot",
+            "Selaa päiväotsikoita",
             "Yliviivaa ja täydennä"
           ],
           [
             "Excel",
-            "Täytä sarakkeet",
-            "Hae tai suodata",
-            "Muokkaa solua"
+            "Täytä oma rivi",
+            "Etsi päivä tai liike",
+            "Muokkaa oikeaa solua"
           ],
           [
             "Treenisovellus",
-            "Täytä kentät",
-            "Etsi näkymistä",
-            "Kokeile muokkausta"
+            "Etsi sopivat kentät",
+            "Avaa aiempi käynti",
+            "Tarkista, voiko muokata"
           ]
         ]
       }
     },
     {
-      "heading": "Kopioi sama merkintä kaikkiin välineisiin",
+      "heading": "Kopioi vertailupohja seuraavalle salikäynnille",
       "paragraphs": [
-        "Valitse kokeiluun yksi liike, jonka teet molemmilla käynneillä. Käytä molemmissa kokeiltavissa välineissä samaa liikkeen nimeä ja samoja kenttiä. Täytä vain treenissä toteutuneet tiedot. Voit jättää huomion tyhjäksi. Taulukossa voit käyttää kenttiä sarakeotsikoina, vihkossa ja muistiinpanossa yhtenä rivinä.",
-        "Jos haluamasi tieto ei mahdu valitsemasi välineen näkymään tai riville, kirjaa se kokeilun havainnoksi. Sinun ei tarvitse rakentaa uutta pohjaa kesken treenin."
+        "Kirjaa ensimmäisellä käynnillä yhden liikkeen toteutuneet tiedot. Seuraavalla kerralla etsi merkintä ennen uuden tekemistä. Kokeile korjaamista esimerkiksi lisäämällä ja poistamalla lyhyt huomautus. Täytä pohja erikseen jokaisesta kokeilemastasi välineestä.",
+        "Jos vanha merkintä löytyy ja kirjaaminen sujuu, jatka samalla välineellä. Jos jokin vaihe tökkii, kokeile seuraavalla kerralla toista välinettä juuri siinä vaiheessa."
       ],
-      "example": "Päivä ____ | Liike ____ | Sarja ____ | Toistot ____ | Paino ____ kg | Huomio ____"
+      "example": "Väline ____ | Sain merkinnän tehtyä ____ | Löysin sen kohdasta ____ | Korjasin merkinnän näin ____"
     },
     {
-      "heading": "Ensimmäinen treeni – kirjaa kahdella tavalla",
+      "heading": "Mitä lähteet kertovat?",
       "paragraphs": [
-        "Poimi kolmesta vaihtoehdosta kaksi, joita voisit oikeasti käyttää. Ota molemmat mukaan salille ja kirjaa valitsemasi liikkeen sama toteutunut merkintä kumpaankin. Tee se sellaisella hetkellä, jolloin tavallisesti kirjaisit treenin. Kokeilun tarkoitus on arvioida kirjaamista, joten harjoituksen sisältö voi pysyä entisellään.",
-        "Kiinnitä huomiota siihen, kuinka vaivattomasti väline oli käsillä. Pitikö etsiä oikea sivu, avata tiedosto tai selata näkymää? Saitko kaiken olennaisen talteen yhdellä kertaa? Jätä kummastakin välineestä itsellesi yksi lyhyt havainto."
-      ]
-    },
-    {
-      "heading": "Toinen treeni – etsi ja korjaa",
-      "paragraphs": [
-        "Avaa molemmat välineet seuraavan käynnin alussa. Etsi päivämäärän tai liikkeen nimen avulla ensimmäisen käynnin merkintä. Katso, löydätkö aiemmat toistot ja painon ja erotatko oikean sarjan muista. Piiloon jäänyt tieto on kokeilussa yhtä hyödyllinen havainto kuin nopeasti löytynyt rivi.",
-        "Kokeile korjaamista lisäämällä ja poistamalla huomio, kuten ”testimerkintä”. Pidä toteutuneet toistot ja paino ennallaan. Katso vielä, jäikö näkyviin oikea versio ja löysitkö korjatun rivin uudelleen. Näin saat vertailuun kirjaamisen helppouden, tiedon löytymisen ja korjauksen.",
-        "Jos merkinnän haku onnistuu mutta uuden merkinnän tekeminen tuntuu hankalalta, kokeile ensin pienempää muutosta. Vihkon sivuun voi lisätä päivämäärävälilehden, taulukosta voi piilottaa tarpeettomat sarakkeet tai sovelluksen voi pitää helpommin avattavana. Jos kävit salilla eri aikaan tai vaihdoit salia, kirjaa sekin havaintoon. Välineen sopivuus kannattaa arvioida tilanteessa, jossa sitä yleensä käytät."
-      ]
-    },
-    {
-      "heading": "Valitse tapa, johon palaat seuraavallakin kerralla",
-      "paragraphs": [
-        "Vertaa havaintoja siitä työvaiheesta, joka yleensä tuntuu hankalimmalta. Jos kirjaus jää usein tekemättä, valitse väline, johon saat merkinnän talteen salilla. Jos merkintöjä on jo paljon, haku ja selkeä järjestys voivat painaa enemmän. Jos kaksi välinettä toimii yhtä hyvin, jatka hetki sillä, joka sinulla on jo mukana.",
-        "Kolmatta välinettä kannattaa kokeilla, jos molemmissa vaihtoehdoissa jäi jokin olennainen tarve täyttymättä. Silloinkin voit verrata vain sitä vaihetta, joka tökki. Jos aiempi merkintä löytyi vihkosta hyvin mutta kaavio kiinnostaa, kokeile ensin muutamalla omalla rivillä, onko taulukkolaskennan lisätyö itsellesi sen arvoinen.",
-        "Kokeilun jälkeen voit jatkaa valitsemallasi välineellä ja säilyttää vanhat merkintäsi siellä missä ne ovat. Jos haluat ottaa sovelluksen yhdeksi vertailtavaksi vaihtoehdoksi, voit tutustua GymTrackeriin sen Google Play -listauksessa."
+        "Paperipohja näyttää yhden tavan jäsentää vihkomerkintä [paper_log_reference]. Microsoftin ohje näyttää, miten Excelissä tehdään taulukko ja annetaan sarakkeille otsikot [excel_reference]. Digitaalisen kirjauksen lähde kuvaa yhden palveluntarjoajan omaa sovellusta [sisulift_reference]. Lähteet havainnollistavat välineitä. Helpoin tapa selviää omasta kokeilusta."
       ]
     }
   ],
-  "links": [
-    {
-      "label": "GymTrackerin käyttöohje",
-      "url": "/ohje/"
-    },
-    {
-      "label": "GymTrackerin julkaisutiedot",
-      "url": "/changes/"
-    }
-  ],
+  "links": [],
   "sources": [
     {
-      "label": "SisuLiftin artikkeli paperi-, Excel- ja sovellusvaihtoehdoista",
-      "url": "https://www.sisulift.app/blogi/treenipaivakirja"
+      "label": "paper_log_reference",
+      "url": "https://kuntosaliohjelma.com/treenipaivakirja/"
     },
     {
-      "label": "Kuntosaliohjelma.comin tulostettavan pohjan esittely",
-      "url": "https://kuntosaliohjelma.com/treenipaivakirja/"
+      "label": "excel_reference",
+      "url": "https://support.microsoft.com/en-us/excel/get-started/create-and-format-tables"
+    },
+    {
+      "label": "sisulift_reference",
+      "url": "https://www.sisulift.app/treenipaivakirja-sovellus"
     }
   ],
   "cta": "Tutustu GymTrackeriin Google Playssa"
