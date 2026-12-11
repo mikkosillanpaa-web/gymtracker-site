@@ -174,6 +174,11 @@ test('first published article appears once, preserves CTA and excludes drafts or
   assert.ok(html.includes('<pre class="example"><code>Väline ____ | Sain merkinnän tehtyä ____'));
   assert.ok(html.indexOf('href="' + play + '"') < html.indexOf('https://www.sisulift.app/'));
   assert.ok(html.includes('treenikirjaus-vertailu.svg'));
+  assert.ok(html.includes('href="/ohje/">GymTrackerin käyttöohje</a>'));
+  assert.doesNotMatch(html, />GymTrackerin julkaisutiedot<|paper_log_reference|excel_reference|sisulift_reference/);
+  assert.ok(html.includes('>Kuntosaliohjelma.com – tulostettava treenipäiväkirjapohja</a>'));
+  assert.ok(html.includes('>Microsoft Support – taulukon luominen ja muotoileminen Excelissä</a>'));
+  assert.ok(html.includes('>SisuLift – esimerkki treenin kirjaamisesta sovelluksessa</a>'));
   assert.ok(html.includes('data-article-metrics="' + route + '" hidden'));
   assert.doesNotMatch(html, /noindex|Luonnos|Testiartikkeli/);
   const data = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);

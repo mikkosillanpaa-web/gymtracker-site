@@ -11,7 +11,7 @@
   "description": "Kokeile paperivihkoa, Exceliä tai treenisovellusta kahdella salikäynnillä. Kopioi vertailupohja ja testaa, miten kirjaat, löydät ja korjaat merkinnän.",
   "category": "Treenipäiväkirja",
   "published": "2026-11-27",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "image": {
     "path": "/blog/media/treenikirjaus-vertailu.svg",
     "alt": "Kuvitus, jossa ruutuvihko, taulukko ja puhelin esittävät kolmea tapaa kirjata sama treeni."
@@ -77,22 +77,27 @@
     {
       "heading": "Mitä lähteet kertovat?",
       "paragraphs": [
-        "Paperipohja näyttää yhden tavan jäsentää vihkomerkintä [paper_log_reference]. Microsoftin ohje näyttää, miten Excelissä tehdään taulukko ja annetaan sarakkeille otsikot [excel_reference]. Digitaalisen kirjauksen lähde kuvaa yhden palveluntarjoajan omaa sovellusta [sisulift_reference]. Lähteet havainnollistavat välineitä. Helpoin tapa selviää omasta kokeilusta."
+        "Kuntosaliohjelma.comin tulostettava pohja näyttää yhden tavan jäsentää paperimerkintä. Microsoftin ohje kertoo, miten Excelissä luodaan taulukko ja sille sarakeotsikot. SisuLift kuvaa oman sovelluksensa kirjaamista. Lähteet havainnollistavat eri välineitä, eikä niistä voi päätellä, mikä tapa sopii sinulle parhaiten."
       ]
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "label": "GymTrackerin käyttöohje",
+      "url": "/ohje/"
+    }
+  ],
   "sources": [
     {
-      "label": "paper_log_reference",
+      "label": "Kuntosaliohjelma.com – tulostettava treenipäiväkirjapohja",
       "url": "https://kuntosaliohjelma.com/treenipaivakirja/"
     },
     {
-      "label": "excel_reference",
+      "label": "Microsoft Support – taulukon luominen ja muotoileminen Excelissä",
       "url": "https://support.microsoft.com/en-us/excel/get-started/create-and-format-tables"
     },
     {
-      "label": "sisulift_reference",
+      "label": "SisuLift – esimerkki treenin kirjaamisesta sovelluksessa",
       "url": "https://www.sisulift.app/treenipaivakirja-sovellus"
     }
   ],
