@@ -17,6 +17,14 @@ node tools/build.mjs --preview --fixtures
 Build kokoaa staattiset tiedostot dist-hakemistoon. Normaali build lukee
 julkaisukelpoiset paketit content/articles-hakemistosta. Testiartikkeli sijaitsee
 content/fixtures-hakemistossa ja edellyttää molempia preview-valintoja.
+
+Paikallinen v2-esikatselu käyttää `--preview --drafts` -valintoja ja erillisiä
+`content/drafts`- ja `content/draft-media`-hakemistoja. Anna hyväksytystä
+testipaketista varmennettu tarkka CTA-osoite parametrina
+`--preview-cta-url=<https-osoite>`. Eksplisiittisessä CTA:ttomuudessa kenttä
+ja parametri jätetään pois. Preview käyttää GymTrackerin nykyisiä /blog/ ja
+/blog/en/ -reittejä. Luonnos ja sen kuva jäävät normaalin buildin ulkopuolelle.
+Preview-tarkistus ei anna julkaisuvaltuutta eikä luo luonnokselle canonical-linkkiä.
 Preview-build asettaa noindex-headerin ja jättää kävijäseurannan pois. Käytä
 Cloudflaren workers.dev-esikatselua tai rajattua Cloudflare Accessia. Varmista
 vastausheaderit ennen linkin jakamista. Preview-URL:eja tai testireittiä ei
