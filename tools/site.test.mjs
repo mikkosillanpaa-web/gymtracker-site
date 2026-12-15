@@ -1,5 +1,6 @@
 import { strict as assert } from 'node:assert';
-import { access, cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -106,6 +107,73 @@ test('preview renders the labeled fixture, stops tracking and keeps the fixture 
   assert.doesNotMatch(await readFile(join(out, 'robots.txt'), 'utf8'), /Sitemap/);
   assert.match(await readFile(join(out, '_headers'), 'utf8'), /^\/\*\n[^\n]+\n  X-Robots-Tag: noindex/);
   assert.doesNotMatch(await readFile(join(out, 'index.html'), 'utf8'), /data-goatcounter/);
+});
+
+test('offline v2 uses exact allowlisted CTA or deliberate omission and never enters a production build', async t => {
+  const folder = await mkdtemp(join(tmpdir(), 'gymtracker-site-v2-'));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  const clone = join(folder, 'source');
+  await cp(source, clone, { recursive: true, filter: path => !/(?:^|[/\\])(?:\.git|dist|node_modules|\.wrangler)$/.test(path) });
+  const image = await readFile(new URL('ohje/assets/icon.webp', source));
+  const tag = createHash('sha256').update(image).digest('hex').slice(0, 16);
+  const cta = { label: 'Sovellus & lisätiedot', url: 'https://example.com/verified?from=preview&kind=app',
+    placement: 'after_body_before_sources' };
+  const make = ({ slug, ...patch }) => ({
+    ...fixture, status: 'draft', published: null, article_metrics: false, content_id: slug, slug,
+    offline_delivery_version: 2, links: [], category: 'Offline-kategoria',
+    image: { path: '/blog/media/' + slug + '-' + tag + '.webp', alt: 'Paikallinen kuva' },
+    ...patch,
+  });
+  const linked = make({ slug:'offline-with-cta', cta });
+  const none = make({ slug:'offline-without-cta', language:'en', market:'GB', title:'A neutral draft' });
+  delete none.cta;
+  await mkdir(join(clone, 'content/draft-media'));
+  await mkdir(join(clone, 'content/drafts'), { recursive: true });
+  for (const article of [linked, none]) {
+    await writeFile(join(clone, 'content/drafts', article.slug + '.json'), JSON.stringify(article));
+    await writeFile(join(clone, 'content/draft-media', article.image.path.split('/').at(-1)), image);
+  }
+  const out = join(folder, 'preview');
+  await assert.rejects(build({source:clone,out,preview:true,drafts:true}), /CTA destination/);
+  const preview = {source:clone,out,preview:true,drafts:true,previewCtaUrls:[cta.url]};
+  await build(preview);
+  const fi = await checkHtml(out, 'blog/offline-with-cta/index.html', '/blog/offline-with-cta/');
+  const en = await checkHtml(out, 'blog/en/offline-without-cta/index.html', '/blog/en/offline-without-cta/');
+  assert.match(fi, /<html lang="fi"/);
+  assert.match(en, /<html lang="en"/);
+  assert.match(fi, /Offline-kategoria/);
+  assert.match(fi, /alt="Paikallinen kuva"/);
+  assert.match(fi, /class="cta" href="https:\/\/example.com\/verified\?from=preview&amp;kind=app">Sovellus &amp; lisätiedot/);
+  assert.ok(fi.indexOf('class="cta"') < fi.indexOf('<h2>Lähteet</h2>'));
+  assert.doesNotMatch(fi, /class="cta" href="https:\/\/play\.google\.com/);
+  assert.doesNotMatch(en, /class="cta"/);
+  for (const html of [fi, en]) {
+    assert.match(html, /noindex, nofollow/);
+    assert.doesNotMatch(html, /rel="canonical"|application\/ld\+json|goatcounter|data-play-cta/);
+  }
+  assert.doesNotMatch(await readFile(join(out, 'sitemap.xml'), 'utf8'), /offline-with/);
+  assert.doesNotMatch(await readFile(join(out, 'robots.txt'), 'utf8'), /Sitemap/);
+  const prod = join(folder, 'production');
+  await build({source:clone,out:prod});
+  await assert.rejects(access(join(prod,'blog/offline-with-cta/index.html')), {code:'ENOENT'});
+  await assert.rejects(access(join(prod,linked.image.path.slice(1))), {code:'ENOENT'});
+  await writeFile(join(clone,'content/articles/offline-with-cta.json'), JSON.stringify({
+    ...linked, status:'published', published:linked.updated,
+  }));
+  await assert.rejects(build({source:clone,out:prod}), /offline v2 requires/);
+
+  const opts = new Set([cta.url]);
+  for (const patch of [
+    {cta:{...cta,url:'https://example.com/other'}}, {cta:{...cta,placement:'before_body'}}, {cta:null},
+    {cta:cta.label}, {article_metrics:true}, {publication_permission:null},
+    {links:[{label:'second CTA',url:cta.url}]}, {sources:[{label:'Target already in sources',url:cta.url}]},
+    {image:{...linked.image,path:'/blog/media/../icon.webp'}},
+  ]) assert.throws(()=>validateArticle({...linked,...patch},'draft','test',opts));
+  await rm(join(clone,'content/articles/offline-with-cta.json'));
+  await writeFile(join(clone,'content/draft-media', linked.image.path.split('/').at(-1)), Buffer.concat([image,Buffer.from('x')]));
+  await assert.rejects(build(preview), /Preview image bytes/);
+  // Failure is reported before replacing the previous successfully validated output.
+  assert.equal(await readFile(join(out,'blog/offline-with-cta/index.html'),'utf8'),fi);
 });
 
 test('published translations share an ID, link reciprocally and generate safe structured data', async t => {

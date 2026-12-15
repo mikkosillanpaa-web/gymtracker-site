@@ -1,4 +1,5 @@
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, lstat, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -25,6 +26,7 @@ const fields = ['content_id', 'version', 'status', 'language', 'market', 'slug',
   'meta_title', 'description', 'category', 'published', 'updated', 'image', 'sections', 'links', 'sources', 'cta', 'article_metrics'];
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const idPattern = /^[a-z0-9][a-z0-9_-]{0,79}$/;
+const draftWebp = /^\/blog\/media\/[a-z0-9-]+-([a-f0-9]{16})\.webp$/;
 const assetDirs = new Set(['changes', 'downloads', 'images', 'ohje', 'privacy']);
 const publicExtensions = /\.(?:html|css|js|webp|png|jpe?g|svg|ico|txt)$/i;
 
@@ -65,10 +67,14 @@ function validateTable(table) {
       row.every(cell => plain(cell, 180)));
 }
 
-export function validateArticle(article, status, file) {
+export function validateArticle(article, status, file, previewCtaUrls = new Set()) {
   if (!article || typeof article !== 'object' || Array.isArray(article)) throw Error(file + ': expected an object');
   const issue = message => { throw Error(file + ': ' + message); };
-  if (Object.keys(article).some(key => !fields.includes(key))) issue('unknown or private field');
+  const offline = Object.hasOwn(article, 'offline_delivery_version');
+  if (offline && (article.offline_delivery_version !== 2 || status !== 'draft' || article.article_metrics !== false))
+    issue('offline v2 requires an untracked preview draft');
+  if (Object.keys(article).some(key => !fields.includes(key) && !(offline && key === 'offline_delivery_version')))
+    issue('unknown or private field');
   if (article.status !== status) issue('article directory and status disagree');
   if (!plain(article.content_id, 80) || !idPattern.test(article.content_id) ||
       !Number.isSafeInteger(article.version) || article.version < 1) issue('invalid content identity');
@@ -76,7 +82,7 @@ export function validateArticle(article, status, file) {
       !/^[A-Z]{2}$/.test(article.market) || !plain(article.slug, 90) ||
       !slugPattern.test(article.slug) || Object.hasOwn(translations, article.slug)) issue('invalid language, market or slug');
   if (!plain(article.title, 115) || !plain(article.description, 165) || !plain(article.category, 60) ||
-      !plain(article.cta, 90)) issue('invalid title, description, category or CTA');
+      (!offline && !plain(article.cta, 90))) issue('invalid title, description, category or CTA');
   if (article.meta_title !== undefined && !plain(article.meta_title, 70)) issue('invalid meta title');
   if (article.article_metrics !== undefined && typeof article.article_metrics !== 'boolean') issue('invalid article metrics setting');
   if (!date(article.updated) || (status === 'draft' ? article.published !== null
@@ -95,6 +101,17 @@ export function validateArticle(article, status, file) {
       !plain(article.image.alt, 240) || typeof article.image.path !== 'string' ||
       !/^\/(?:images|ohje\/assets|blog\/media)\/[a-z0-9][a-z0-9._/-]*\.(?:webp|png|jpe?g|svg)$/i.test(article.image.path) ||
       new URL(article.image.path, origin).pathname !== article.image.path)) issue('invalid image or alt text');
+  if (offline) {
+    if (!article.image || !draftWebp.test(article.image.path) || article.links.length)
+      issue('offline v2 image or links do not match the preview format');
+    if (Object.hasOwn(article, 'cta')) {
+      const cta = article.cta;
+      if (!cta || Object.keys(cta).sort().join(',') !== 'label,placement,url' || !plain(cta.label, 90) ||
+          cta.placement !== 'after_body_before_sources' || !allowedLink(cta.url, false) || !previewCtaUrls.has(cta.url) ||
+          article.sources.some(source => new URL(source.url).href === new URL(cta.url).href))
+        issue('offline v2 CTA destination or placement is unreviewed');
+    }
+  }
   return article;
 }
 
@@ -105,13 +122,13 @@ function articlePath(article) {
   return languagePath(article.language) + article.slug + '/';
 }
 
-async function readArticles(directory, status) {
+async function readArticles(directory, status, previewCtaUrls) {
   const names = await readdir(directory).catch(error => {
     if (status === 'draft' && error.code === 'ENOENT') return [];
     throw error;
   });
   return Promise.all(names.filter(name => name.endsWith('.json')).sort().map(async name =>
-    validateArticle(JSON.parse(await readFile(join(directory, name), 'utf8')), status, name)));
+    validateArticle(JSON.parse(await readFile(join(directory, name), 'utf8')), status, name, previewCtaUrls)));
 }
 
 function makeLayout({ language, title, description, path, body, preview, alternates = [], image, data, analytics = '' }) {
@@ -210,6 +227,9 @@ function renderArticle(article, alternates, preview, articleMetrics) {
   const path = articlePath(article);
   const metrics = articleMetrics && !preview && article.status === 'published' && article.article_metrics === true;
   const analytics = metrics ? '<script defer src="/blog/article-metrics.js"></script>' : '';
+  const cta = article.offline_delivery_version === 2 ? article.cta : { label: article.cta, url: play };
+  const renderedCta = cta ? '<p><a class="cta" href="' + escape(cta.url) + '"' +
+    (metrics ? ' data-play-cta' : '') + '>' + escape(cta.label) + '</a></p>' : '';
   const data = article.status === 'published' ? {
     '@context': 'https://schema.org', '@type': 'BlogPosting', mainEntityOfPage: origin + path,
     headline: article.title, description: article.description, inLanguage: language,
@@ -222,7 +242,7 @@ function renderArticle(article, alternates, preview, articleMetrics) {
     body: '<article class="prose">' + (article.status !== 'published' ? '<p class="fixture">' + copy[article.status] + '</p>' : '') +
       '<p class="meta">' + escape(article.category) + dates + '</p><h1>' + escape(article.title) +
       '</h1><p class="lead">' + escape(article.description) + '</p>' + figure + sections +
-      '<p><a class="cta" href="' + play + '"' + (metrics ? ' data-play-cta' : '') + '>' + escape(article.cta) + '</a></p>' +
+      renderedCta +
       linkList(copy.related, article.links) + linkList(copy.source, article.sources) + '</article>' +
       (metrics ? metricsNotice(language, path) : '') });
 }
@@ -246,20 +266,43 @@ function checkUnique(articles) {
   }
 }
 
-export async function build({ source = root, out = join(root, 'dist'), preview = false, fixtures = false, drafts = false, articleMetrics = false } = {}) {
+export async function build({ source = root, out = join(root, 'dist'), preview = false, fixtures = false, drafts = false, articleMetrics = false, previewCtaUrls = [] } = {}) {
   if (fixtures && !preview) throw Error('Test articles require preview mode');
   if (drafts && !preview) throw Error('Draft articles require preview mode');
   if (articleMetrics && preview) throw Error('Article metrics require production mode');
+  if (!Array.isArray(previewCtaUrls) || previewCtaUrls.some(url => !allowedLink(url, false)) ||
+      (previewCtaUrls.length && (!preview || !drafts))) throw Error('Preview CTA allowlist requires draft preview');
   const published = await readArticles(join(source, 'content/articles'), 'published');
   const samples = fixtures ? await readArticles(join(source, 'content/fixtures'), 'fixture') : [];
-  const draftArticles = drafts ? await readArticles(join(source, 'content/drafts'), 'draft') : [];
+  const draftArticles = drafts ? await readArticles(join(source, 'content/drafts'), 'draft', new Set(previewCtaUrls)) : [];
   const articles = [...published, ...samples, ...draftArticles].sort((a, b) =>
     (b.published ?? b.updated).localeCompare(a.published ?? a.updated));
   checkUnique(articles);
 
   // Validate packages before replacing output. Only explicit public directories are copied.
+  const previewImages = new Map();
   for (const article of articles) {
-    if (article.image) {
+    if (article.offline_delivery_version === 2) {
+      const [path, expected] = draftWebp.exec(article.image.path);
+      const file = path.slice('/blog/media/'.length);
+      const directory = join(source, 'content/draft-media');
+      if (!(await lstat(directory)).isDirectory()) throw Error('Preview media must be a regular directory');
+      const image = join(directory, file);
+      const info = await lstat(image);
+      if (!info.isFile() || info.size < 26 || info.size > 150_000) throw Error('Preview image must be a bounded regular file');
+      const liveImage = await lstat(join(source, 'content/media', file)).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+        return null;
+      });
+      if (liveImage || previewImages.has(path)) throw Error('Preview image path collision: ' + path);
+      const bytes = await readFile(image);
+      if (bytes.length < 26 || bytes.length > 150_000 ||
+          bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP' ||
+          bytes.readUInt32LE(4) !== bytes.length - 8 ||
+          !createHash('sha256').update(bytes).digest('hex').startsWith(expected))
+        throw Error('Preview image bytes do not match the named WebP: ' + path);
+      previewImages.set(path, bytes);
+    } else if (article.image) {
       const image = article.image.path.startsWith('/blog/media/') ?
         join(source, 'content/media', article.image.path.slice('/blog/media/'.length)) :
         join(source, article.image.path.slice(1));
@@ -284,6 +327,7 @@ export async function build({ source = root, out = join(root, 'dist'), preview =
   } catch (error) {
     if (error.code !== 'ENOENT' || error.path !== media) throw error;
   }
+  for (const [path, bytes] of previewImages) await output(out, path, bytes);
   await mkdir(join(out, 'blog'), { recursive: true });
   await cp(join(source, 'content/style.css'), join(out, 'blog/style.css'));
   if (articleMetrics && published.some(article => article.article_metrics === true)) {
@@ -335,7 +379,10 @@ export async function build({ source = root, out = join(root, 'dist'), preview =
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  if (args.some(arg => !['--preview', '--fixtures', '--drafts', '--article-metrics'].includes(arg))) throw Error('Unknown build flag');
+  const ctaFlag = '--preview-cta-url=';
+  if (args.some(arg => !['--preview', '--fixtures', '--drafts', '--article-metrics'].includes(arg) && !arg.startsWith(ctaFlag)))
+    throw Error('Unknown build flag');
   console.log(await build({ preview: args.includes('--preview'), fixtures: args.includes('--fixtures'),
-    drafts: args.includes('--drafts'), articleMetrics: args.includes('--article-metrics') }));
+    drafts: args.includes('--drafts'), articleMetrics: args.includes('--article-metrics'),
+    previewCtaUrls: args.filter(arg => arg.startsWith(ctaFlag)).map(arg => arg.slice(ctaFlag.length)) }));
 }
