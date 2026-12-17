@@ -210,6 +210,51 @@ test('published translations share an ID, link reciprocally and generate safe st
   await assert.rejects(build({ source: clone, out }), /Duplicate article/);
 });
 
+test('production v2 renders its exact CTA or none and checks the full image digest', async t => {
+  const folder = await mkdtemp(join(tmpdir(), 'gymtracker-site-production-v2-'));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  const clone = join(folder, 'source');
+  await cp(source, clone, { recursive: true, filter: path => !/(?:^|[/\\])(?:\.git|dist|node_modules|\.wrangler)$/.test(path) });
+  const image = await readFile(new URL('ohje/assets/icon.webp', source));
+  const imageHash = createHash('sha256').update(image).digest('hex');
+  const cta = { label: 'Sovellus & lisätiedot', url: play, placement: 'after_body_before_sources' };
+  const make = (slug, choice) => ({
+    ...fixture, status:'published', content_id:slug, slug, article_metrics:false, links:[],
+    category: 'Arki', production_delivery_version:2, image_sha256:imageHash,
+    image:{ path:'/blog/media/'+slug+'-'+imageHash.slice(0,16)+'.webp', alt:'Paikallinen kuva' },
+    cta:choice,
+  });
+  const linked = make('production-with-cta', cta);
+  const none = make('production-without-cta', undefined);
+  const file = article => join(clone, 'content/articles', article.slug+'.json');
+  await mkdir(join(clone, 'content/media'), { recursive:true });
+  for (const article of [linked, none]) {
+    await writeFile(file(article), JSON.stringify(article));
+    await writeFile(join(clone, 'content/media', article.image.path.split('/').at(-1)), image);
+  }
+  const out = join(folder, 'dist');
+  await build({source:clone,out,articleMetrics:true});
+  for (const article of [linked, none]) {
+    const route = '/blog/'+article.slug+'/';
+    const html = await checkHtml(out, route.slice(1)+'index.html', route);
+    assert.ok(html.includes('href="https://gymtracker.fi'+route+'"'));
+    assert.match(html, /alt="Paikallinen kuva"/);
+    assert.doesNotMatch(html, /data-play-cta|data-article-metrics|noindex/);
+    assert.ok((await readFile(join(out,'sitemap.xml'),'utf8')).includes(route));
+    assert.deepEqual(await readFile(join(out, article.image.path.slice(1))), image);
+    if (article.cta) {
+      assert.ok(html.includes('class="cta" href="'+play+'">Sovellus &amp; lisätiedot'));
+      assert.ok(html.indexOf('class="cta"') < html.indexOf('<h2>Lähteet</h2>'));
+    } else assert.doesNotMatch(html, /class="cta"/);
+  }
+  for (const patch of [
+    {cta:{...cta,url:'https://example.com/'}}, {cta:{...cta,placement:'before_body'}},
+    {article_metrics:true}, {cta:null}, {offline_delivery_version:2},
+  ]) assert.throws(()=>validateArticle({...linked,...patch},'published','test'));
+  await writeFile(file(linked), JSON.stringify({...linked,image_sha256:imageHash.slice(0,16)+'0'.repeat(48)}));
+  await assert.rejects(build({source:clone,out}), /image bytes/);
+});
+
 test('artifact validation rejects private fields, unsafe links, invalid dates, slugs and image metadata', () => {
   const invalid = [
     { audit: 'private' }, { slug: '../test' }, { updated: '2026-02-30' }, { version: 0 }, { status: 'published' },

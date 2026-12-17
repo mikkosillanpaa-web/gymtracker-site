@@ -73,7 +73,12 @@ export function validateArticle(article, status, file, previewCtaUrls = new Set(
   const offline = Object.hasOwn(article, 'offline_delivery_version');
   if (offline && (article.offline_delivery_version !== 2 || status !== 'draft' || article.article_metrics !== false))
     issue('offline v2 requires an untracked preview draft');
-  if (Object.keys(article).some(key => !fields.includes(key) && !(offline && key === 'offline_delivery_version')))
+  const production = Object.hasOwn(article, 'production_delivery_version');
+  if (production && (offline || article.production_delivery_version !== 2 || status !== 'published' ||
+      article.article_metrics !== false || !/^[a-f0-9]{64}$/.test(article.image_sha256 ?? '')))
+    issue('production v2 requires a published package with a full image digest');
+  if (Object.keys(article).some(key => !fields.includes(key) && !(offline && key === 'offline_delivery_version') &&
+      !(production && ['production_delivery_version', 'image_sha256'].includes(key))))
     issue('unknown or private field');
   if (article.status !== status) issue('article directory and status disagree');
   if (!plain(article.content_id, 80) || !idPattern.test(article.content_id) ||
@@ -82,7 +87,7 @@ export function validateArticle(article, status, file, previewCtaUrls = new Set(
       !/^[A-Z]{2}$/.test(article.market) || !plain(article.slug, 90) ||
       !slugPattern.test(article.slug) || Object.hasOwn(translations, article.slug)) issue('invalid language, market or slug');
   if (!plain(article.title, 115) || !plain(article.description, 165) || !plain(article.category, 60) ||
-      (!offline && !plain(article.cta, 90))) issue('invalid title, description, category or CTA');
+      (!offline && !production && !plain(article.cta, 90))) issue('invalid title, description, category or CTA');
   if (article.meta_title !== undefined && !plain(article.meta_title, 70)) issue('invalid meta title');
   if (article.article_metrics !== undefined && typeof article.article_metrics !== 'boolean') issue('invalid article metrics setting');
   if (!date(article.updated) || (status === 'draft' ? article.published !== null
@@ -101,13 +106,14 @@ export function validateArticle(article, status, file, previewCtaUrls = new Set(
       !plain(article.image.alt, 240) || typeof article.image.path !== 'string' ||
       !/^\/(?:images|ohje\/assets|blog\/media)\/[a-z0-9][a-z0-9._/-]*\.(?:webp|png|jpe?g|svg)$/i.test(article.image.path) ||
       new URL(article.image.path, origin).pathname !== article.image.path)) issue('invalid image or alt text');
-  if (offline) {
-    if (!article.image || !draftWebp.test(article.image.path) || article.links.length)
-      issue('offline v2 image or links do not match the preview format');
+  if (offline || production) {
+    const namedHash = article.image && draftWebp.exec(article.image.path)?.[1];
+    if (!namedHash || article.links.length || production && !article.image_sha256.startsWith(namedHash))
+      issue('v2 image or links do not match the package format');
     if (Object.hasOwn(article, 'cta')) {
       const cta = article.cta;
       if (!cta || Object.keys(cta).sort().join(',') !== 'label,placement,url' || !plain(cta.label, 90) ||
-          cta.placement !== 'after_body_before_sources' || !allowedLink(cta.url, false) || !previewCtaUrls.has(cta.url) ||
+          cta.placement !== 'after_body_before_sources' || !allowedLink(cta.url, false) || !(production ? cta.url === play : previewCtaUrls.has(cta.url)) ||
           article.sources.some(source => new URL(source.url).href === new URL(cta.url).href))
         issue('offline v2 CTA destination or placement is unreviewed');
     }
@@ -227,7 +233,8 @@ function renderArticle(article, alternates, preview, articleMetrics) {
   const path = articlePath(article);
   const metrics = articleMetrics && !preview && article.status === 'published' && article.article_metrics === true;
   const analytics = metrics ? '<script defer src="/blog/article-metrics.js"></script>' : '';
-  const cta = article.offline_delivery_version === 2 ? article.cta : { label: article.cta, url: play };
+  const cta = article.offline_delivery_version === 2 || article.production_delivery_version === 2
+    ? article.cta : { label: article.cta, url: play };
   const renderedCta = cta ? '<p><a class="cta" href="' + escape(cta.url) + '"' +
     (metrics ? ' data-play-cta' : '') + '>' + escape(cta.label) + '</a></p>' : '';
   const data = article.status === 'published' ? {
@@ -282,10 +289,11 @@ export async function build({ source = root, out = join(root, 'dist'), preview =
   // Validate packages before replacing output. Only explicit public directories are copied.
   const previewImages = new Map();
   for (const article of articles) {
-    if (article.offline_delivery_version === 2) {
+    if (article.offline_delivery_version === 2 || article.production_delivery_version === 2) {
+      const production = article.production_delivery_version === 2;
       const [path, expected] = draftWebp.exec(article.image.path);
       const file = path.slice('/blog/media/'.length);
-      const directory = join(source, 'content/draft-media');
+      const directory = join(source, production ? 'content/media' : 'content/draft-media');
       if (!(await lstat(directory)).isDirectory()) throw Error('Preview media must be a regular directory');
       const image = join(directory, file);
       const info = await lstat(image);
@@ -294,14 +302,15 @@ export async function build({ source = root, out = join(root, 'dist'), preview =
         if (error.code !== 'ENOENT') throw error;
         return null;
       });
-      if (liveImage || previewImages.has(path)) throw Error('Preview image path collision: ' + path);
+      if (!production && (liveImage || previewImages.has(path))) throw Error('Preview image path collision: ' + path);
       const bytes = await readFile(image);
+      const imageHash = createHash('sha256').update(bytes).digest('hex');
       if (bytes.length < 26 || bytes.length > 150_000 ||
           bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP' ||
           bytes.readUInt32LE(4) !== bytes.length - 8 ||
-          !createHash('sha256').update(bytes).digest('hex').startsWith(expected))
+          (production ? imageHash !== article.image_sha256 : !imageHash.startsWith(expected)))
         throw Error('Preview image bytes do not match the named WebP: ' + path);
-      previewImages.set(path, bytes);
+      if (!production) previewImages.set(path, bytes);
     } else if (article.image) {
       const image = article.image.path.startsWith('/blog/media/') ?
         join(source, 'content/media', article.image.path.slice('/blog/media/'.length)) :
