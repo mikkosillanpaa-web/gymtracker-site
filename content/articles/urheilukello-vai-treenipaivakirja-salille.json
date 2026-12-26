@@ -1,6 +1,6 @@
 {
   "content_id": "content_dbfd747420590b7368c5b28f",
-  "version": 3,
+  "version": 4,
   "language": "fi",
   "market": "FI",
   "slug": "urheilukello-vai-treenipaivakirja-salille",
@@ -31,7 +31,7 @@
     {
       "heading": "Urheilukellot ja treenisovellukset kiinnostavat",
       "paragraphs": [
-        "Liikunnan digitaalinen seuranta on vahvasti esillä myös vuoden 2027 kansainvälisissä trendeissä. ACSM:n yli 1 400 liikunta-alan ammattilaiselle tehdyssä kyselyssä puettava teknologia sijoittui ensimmäiseksi ja mobiilit harjoittelusovellukset toiseksi [reviewed_reference].",
+        "Liikunnan digitaalinen seuranta on vahvasti esillä myös vuoden 2027 kansainvälisissä trendeissä. ACSM:n yli 1 400 liikunta-alan ammattilaiselle tehdyssä kyselyssä puettava teknologia sijoittui ensimmäiseksi ja mobiilit harjoittelusovellukset toiseksi.",
         "Kysely kertoo alan trendeistä, ei yksittäisten laitteiden tarkkuudesta, tehokkuudesta tai suosiosta Suomessa.",
         "Kuntosalilla tärkeintä on löytää itselle sopiva tapa kirjata harjoittelua. Urheilukello ja treenipäiväkirja eivät välttämättä ole vaihtoehtoja toisilleen – parhaimmillaan ne täydentävät toisiaan."
       ]
@@ -40,7 +40,7 @@
   "links": [],
   "sources": [
     {
-      "label": "reviewed_reference",
+      "label": "ACSM – liikunta-alan trendikysely 2027",
       "url": "https://acsm.org/2027-fitness-trends/"
     }
   ],
@@ -48,7 +48,7 @@
   "status": "published",
   "article_metrics": false,
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-25",
   "image": {
     "path": "/blog/media/urheilukello-vai-treenipaivakirja-salille-2dfec32eca9b79d3.webp",
     "alt": "Mietteliäs kuntoilija, jonka toisella puolella on urheilukello ja toisella treenipäiväkirja."
