@@ -1,0 +1,66 @@
+{
+  "content_id": "content_1af0b2098a5a7f3a1a96c4dd",
+  "version": 2,
+  "language": "fi",
+  "market": "FI",
+  "slug": "treenipaivakirja-muistio-taulukko-vai-sovellus",
+  "title": "Treenipäiväkirja ilman turhaa näppäilyä: kirjaa vain paino ja toistot",
+  "description": "Näin kirjaat salilla sarjat lyhyesti ja näet edellisen treenin painot ennen kuin aloitat.",
+  "sections": [
+    {
+      "heading": "Johdanto",
+      "paragraphs": [
+        "Nopein treenipäiväkirja on yleensä se, johon tarvitsee kirjoittaa vähiten. Anna jokaiselle liikkeelle oma paikka, kirjaa vain paino ja toistot ja pidä uusin merkintä ylimpänä. Silloin edellisen treenin tulos on näkyvissä heti, kun avaat liikkeen."
+      ]
+    },
+    {
+      "heading": "Päätä merkintätapa kerran",
+      "paragraphs": [
+        "Käytä samasta liikkeestä aina samaa nimeä. Jos kirjoitat välillä ”ylätalja” ja välillä ”talja edestä”, historia hajoaa kahteen paikkaan.",
+        "Päätä myös, mitä painoluku tarkoittaa: käsipainoissa yhtä painoa vai kahden summaa, levytangossa tangon kanssa vai pelkkiä levyjä. Jos salilla on kaksi samanlaista laitetta, lisää nimeen kumpaa käytit."
+      ]
+    },
+    {
+      "heading": "Yksi rivi liikettä kohti",
+      "paragraphs": [
+        "Kun paino pysyy samana, kirjoita se vain kerran ja toistot peräkkäin: ”35 × 10, 10, 8”. Jos paino vaihtuu kesken, jatka samalle riville: ”35 × 10, 10 / 30 × 12”.",
+        "Lisämerkintää tarvitset vain poikkeukseen, esimerkiksi ”eri laite” tai ”jäi kesken”."
+      ]
+    },
+    {
+      "heading": "Näin edellinen paino löytyy",
+      "paragraphs": [
+        "Kuvitteellisessa esimerkissä Ainon muistiossa lukee otsikon ”Ylätalja” alla edellisen treenin rivi ”5.1. 35 × 10, 10, 8”.",
+        "Seuraavalla kerralla Aino avaa Ylätalja-kohdan, lukee ylimmän rivin ja lisää sen yläpuolelle uuden päivän. Vanha tulos jää suoraan uuden alle, joten sitä voi vilkaista jokaisen sarjan välissä."
+      ]
+    },
+    {
+      "heading": "Muistio, taulukko vai sovellus?",
+      "paragraphs": [
+        "Redditin r/workout-keskustelussa mainittiin treenien kirjaamiseen kynä ja paperi, muistivihko, puhelimen muistio, Google Sheets ja treenisovellukset. Keskustelun aloittaja kertoi kokeilleensa myös tiivistä merkintää: liike, paino ja toistot. [1]",
+        "Muistio tai vihko: tee liikkeille omat otsikot. Toimii hyvin, kun liikkeitä on kohtuullinen määrä ja haluat nähdä vain viime kerrat.",
+        "Taulukko: käytä sarakkeita päivä, liike, paino ja toistot, ja suodata liikkeen nimellä. Kannattaa, jos haluat selata pitkää historiaa. Puhelimella solujen näpyttely voi olla hankalaa, joten kokeile ensin salilla.",
+        "Sovellus: kokeile ennen valintaa, montako napautusta uuden sarjan kirjaaminen vaatii ja näkyykö edellinen tulos samalla näytöllä.",
+        "Jos nykyinen tapasi täyttää nämä, sitä ei tarvitse vaihtaa."
+      ]
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "label": "[1] reddit.com",
+      "url": "https://www.reddit.com/r/workout/comments/1ydwuiw/do_you_log_your_workouts_what_app_do_you_use/"
+    }
+  ],
+  "cta": "Tutustu GymTrackeriin Google Playssa",
+  "status": "published",
+  "article_metrics": false,
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "image": {
+    "path": "/blog/media/treenipaivakirja-muistio-taulukko-vai-sovellus-51ba32240bcf8bce.webp",
+    "alt": "Käsipaino, kynä ja muistilehtiö, jonka taulukossa on treenisarjojen painot ja toistot, vihreällä taustalla."
+  },
+  "meta_title": "Treenipäiväkirja ilman turhaa näppäilyä: kirjaa vain paino ja toistot",
+  "category": "Arki"
+}
